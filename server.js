@@ -16,7 +16,6 @@ app.use(cors({
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
-// Serve static uploads folder (where audio/video files are stored)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // <-- Uncomment this line
 
  // Connect to the database
@@ -27,6 +26,9 @@ app.use("/api/auth", require('./routes/auth'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 app.use('/api/complaints', require('./routes/complaintRoutes'));
 
+app.get("/", (req, res) => {
+  res.send("Backend API is running 🚀");
+});
 
 // listen the port
 app.listen(PORT, () => {
